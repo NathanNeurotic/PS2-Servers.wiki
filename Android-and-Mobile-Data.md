@@ -2,7 +2,13 @@
 
 **PS2Servers-android.apk** brings all seven PS2 Servers protocols to Android 5.0 (API 21) and newer phones or tablets so you can load games over home Wi-Fi, Wi-Fi Hotspot, or USB-Ethernet tethering, and share Mobile Data internet with your PlayStation 2.
 
-> **Validation Status:** All seven protocol engines, SAF storage wrappers, and Mobile Data NAT helpers pass 31 host JVM unit tests and Android Lint (`minSdk = 21`, `targetSdk = 35`), and `app-release.apk` passes V1+V2 `apksigner` checks. Testing on physical Android devices and real PlayStation 2 consoles has not run yet.
+> **Validation Status:** All seven protocol engines, SAF storage wrappers, and Mobile Data NAT helpers pass 43 host JVM unit tests and Android Lint (`minSdk = 21`, `targetSdk = 35`), and `app-release.apk` passes V1+V2 `apksigner` verification. The signed APK was verified on a Samsung Galaxy S25 running Android 17 (edge-to-edge UI, foreground service locks, folder selection, and live Wi-Fi serving on SMBv1 TCP `1025` and UDPFS UDP `62966`); physical PlayStation 2 console testing has not run yet.
+
+## Screenshots
+
+| Game Servers (Active) | Network &amp; Mobile Data | Storage &amp; Images | Setup Guide &amp; RiptOPL |
+| :---: | :---: | :---: | :---: |
+| <img src="images/android/android-servers.png" width="200" alt="Game Servers tab running UDPFS and SMBv1"> | <img src="images/android/android-network.png" width="200" alt="Network and Mobile Data tab"> | <img src="images/android/android-storage.png" width="200" alt="Storage and Images tab"> | <img src="images/android/android-riptopl.png" width="200" alt="Setup Guide and RiptOPL Config Generator"> |
 
 ## 1. Install & Verify the APK
 
