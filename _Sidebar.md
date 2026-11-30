@@ -1,19 +1,20 @@
 ### Start
 
 * [[Home]]
-* [[Downloads-and-Releases|Downloads & Releases]]
+* [Downloads & Releases](Downloads-and-Releases)
 * [[Editions]]
-* [[Android-and-Mobile-Data|Android & Mobile Data]]
+* [Android & Mobile Data](Android-and-Mobile-Data)
 
 ### Protocols
 
 * [[UDPFS]]
 * [[SMB]]
-* [[HTTP-and-NFS|HTTP & NFSv4]]
+* [HTTP & NFSv4](HTTP-and-NFS)
 * [[UDPBD]]
 
 ### Edge & Operations
 
-* [[Edge-and-Routers|Edge & OpenWrt]]
-* [[RetroAchievements-and-Library|RetroAchievements & Library]]
-* [[Security-and-Verification|Antivirus & Verification]]
+* [Edge & OpenWrt](Edge-and-Routers)
+* [RetroAchievements & Library](RetroAchievements-and-Library)
+* [[Troubleshooting]]
+* [Antivirus & Verification](Security-and-Verification)

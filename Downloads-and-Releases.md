@@ -2,7 +2,7 @@
 
 Automated GitHub Actions workflows compile and attest binaries for all supported platforms on both tagged releases and rolling `main` pre-releases.
 
-> **Tagged Releases vs Pre-Releases:** Tagged releases mark versioned milestones. Rolling `main` pre-releases carry the newest development builds. Android release builds (`PS2Servers-android.apk`) are built by [GitHub Actions](https://github.com/NathanNeurotic/PS2-Servers/actions/workflows/android.yml) and included in tagged and `main` releases once PR #340 lands on `main`.
+> **Tagged Releases vs Pre-Releases:** Tagged releases mark versioned milestones. Rolling `main` pre-releases carry the newest development builds and are less tested. The Android APK (`PS2Servers-android.apk`) is built by [GitHub Actions](https://github.com/NathanNeurotic/PS2-Servers/actions/workflows/android.yml) and is included in both.
 
 ## Desktop & Mobile Downloads
 
@@ -13,7 +13,8 @@ Automated GitHub Actions workflows compile and attest binaries for all supported
 | Linux x86_64 | `PS2Servers-linux-x64` | `PS2Servers-linux-x64-portable.tar.gz` and `PS2Servers-x86_64.AppImage` |
 | macOS Apple Silicon | `PS2Servers-macos-arm64.zip` | Standalone `.app` bundle |
 | macOS Intel x64 | `PS2Servers-macos-x64.zip` | Standalone `.app` bundle |
-| Android 5.0+ Phone / Tablet (API 21+) | `PS2Servers-android.apk` | Universal pure-Kotlin APK (ARM64, ARMv7, x86, x86_64). See [[Android-and-Mobile-Data|Android & Mobile Data]]. |
+| Android 5.0+ Phone / Tablet (API 21+) | `PS2Servers-android.apk` | Universal pure-Kotlin APK (ARM64, ARMv7, x86, x86_64). See [Android & Mobile Data](Android-and-Mobile-Data). |
+| Docker / Unraid (Linux amd64, arm64) | `ghcr.io/nathanneurotic/ps2-servers-edge` | Edge image. Published only when a release is tagged, starting with the first release after v0.9.9. See [Edge & OpenWrt](Edge-and-Routers). |
 | Source / Audit | `PS2Servers-source.zip` | Git repository source archive |
 
 ## Edge Headless & Router Downloads
@@ -36,19 +37,37 @@ Edge archives follow the naming pattern `PS2ServersEdge-<version>-<target>.tar.g
 | Headless Windows (64-bit / 32-bit / ARM64) | `windows-64bit`, `windows-32bit`, `windows-arm64` | `.zip` |
 | Headless macOS (Apple Silicon / Intel) | `macos-apple-silicon`, `macos-intel` | `.zip` |
 
-OpenWrt source packaging for custom architectures lives in `packaging/openwrt/` inside the repository. See [[Edge-and-Routers|Edge & OpenWrt]].
+OpenWrt source packaging for custom architectures lives in `packaging/openwrt/` inside the repository. See [Edge & OpenWrt](Edge-and-Routers).
+
+## Updating
+
+* **Desktop:** ABOUT > **Check for updates** asks GitHub for the latest stable release (never a pre-release), downloads the file that matches your build, checks its SHA-256 and copies the new files over the old ones. Settings are kept.
+* **Android:** About > **Check for updates** downloads the APK, checks its SHA-256 and hands it to Android's installer.
+* **Core from source:** `git pull`. **Edge:** download the new archive and replace the program.
 
 ## Verify Checksums & Attestations
 
 Every release publishes SHA-256 digests (`SHA256SUMS.txt` on `main` pre-releases, or `<asset>.sha256.txt` / `<edge>.sha256` on tagged releases) alongside GitHub artifact attestations:
 
 ```sh
-# Check SHA-256 checksums
+# Stable (tagged) release, Linux: each download has its own checksum file
+sha256sum -c PS2Servers-linux-x64.sha256.txt
+
+# Stable (tagged) release, macOS
+shasum -a 256 -c PS2Servers-macos-arm64.zip.sha256.txt
+
+# Edge archives use .sha256 instead of .sha256.txt
+sha256sum -c <edge archive name>.sha256
+
+# Development (main) pre-release only, Linux: one file for everything
 sha256sum -c SHA256SUMS.txt --ignore-missing
+
+# Windows PowerShell, stable release: must print True before you extract or run it
+(Get-FileHash .\PS2Servers-windows-x64-portable.zip -Algorithm SHA256).Hash -eq (Get-Content .\PS2Servers-windows-x64-portable.zip.sha256.txt).Split()[0]
 
 # Verify GitHub build provenance for Desktop or Android downloads
 gh attestation verify PS2Servers-windows-x64-portable.zip -R NathanNeurotic/PS2-Servers
 gh attestation verify PS2Servers-android.apk -R NathanNeurotic/PS2-Servers
 ```
 
-See [[Security-and-Verification|Antivirus & Verification]] if Windows Defender flags unsigned desktop executables.
+See [Antivirus & Verification](Security-and-Verification) if Windows Defender flags unsigned desktop executables.
